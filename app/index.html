@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ONS SaveData Studio</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreenr.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <div class="moon"></div>
+      <div class="glow g1"></div>
+      <div class="glow g2"></div>
+      <div class="petals" id="petals"></div>
+    </div>
+    <header>
+      <div class="brand">
+        <span class="logo"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M15.6 2.3a9.7 9.7 0 1 0 6.1 15.2 7.6 7.6 0 0 1-6.1-15.2z" fill="currentColor"/></svg></span>
+        <div class="bnames"><b id="gameName">线路图</b><i>ONS ROUTE MAP</i></div>
+      </div>
+      <input id="search" type="search" placeholder="搜索台词" autocomplete="off" />
+      <div class="actions">
+        <label class="btn">打开文件夹<input id="dirPicker" type="file" webkitdirectory multiple hidden /></label>
+        <label class="btn">选文件<input id="filePicker" type="file" multiple hidden /></label>
+        <select id="rootSel" title="起点"></select>
+        <select id="encSel" title="编码">
+          <option value="auto">自动</option>
+          <option value="shift_jis">SJIS</option>
+          <option value="gb18030">GBK</option>
+          <option value="utf-8">UTF-8</option>
+          <option value="big5">Big5</option>
+        </select>
+      </div>
+    </header>
+
+    <main>
+      <div id="stage">
+        <div id="canvas">
+          <svg id="graph" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div id="hint">打开游戏文件夹</div>
+        <div id="zoom">
+          <button data-z="in" title="放大">+</button>
+          <button data-z="out" title="缩小">−</button>
+          <button data-z="fit" title="适应">⤢</button>
+        </div>
+      </div>
+
+      <aside id="panel" hidden>
+        <div class="phead">
+          <div class="ptitle"><b id="pName">—</b><span id="pMeta"></span></div>
+          <button id="pClose" class="icon" title="关闭">×</button>
+        </div>
+        <div class="pfilter"><input id="pSearch" type="search" placeholder="过滤本段台词" hidden /></div>
+        <div id="pList" class="plist"></div>
+        <div id="pOpts" class="popts"></div>
+        <div class="pfoot">
+          <select id="slotSel" title="槽位"></select>
+          <select id="modeSel" title="存档方式">
+            <option value="fresh">新档</option>
+            <option value="patch">底板</option>
+          </select>
+          <label class="btn small" id="baseBtn" hidden>底板<input id="basePicker" type="file" accept=".dat" hidden /></label>
+          <button id="exportBtn" class="btn primary" disabled>导出</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <span id="status"></span>
+      <span class="grow"></span>
+      <span id="selInfo"></span>
+    </footer>
+
+    <dialog id="dlg">
+      <h3>导出存档包</h3>
+      <div class="dlgrow" id="dlgTarget"></div>
+      <div class="dlgfiles" id="dlgFiles"></div>
+      <div class="dlgrow">
+        <label class="btn small">加入文件<input id="extraPicker" type="file" multiple hidden /></label>
+        <span class="tiny">导入会替换整个存档目录，把原有 save*/envdata/gloval.sav 一起打包更安全</span>
+      </div>
+      <div class="dlgrow end">
+        <button class="btn" id="dlgCancel">取消</button>
+        <button class="btn primary" id="dlgOk">下载 zip</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

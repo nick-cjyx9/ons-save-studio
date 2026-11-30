@@ -1,0 +1,11 @@
+{
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.65.1",
+    "wrangler": "^4.169.1"
+  },
+  "scripts": {
+    "deploy": "node scripts/build.mjs && wrangler deploy",
+    "preview": "node scripts/build.mjs && wrangler dev"
+  }
+}
